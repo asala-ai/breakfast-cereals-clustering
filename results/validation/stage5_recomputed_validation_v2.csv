@@ -1,0 +1,4 @@
+Algorithm,Label column,Clusters excluding noise,Products evaluated,Noise count,Coverage,Noise ratio,Recomputed Silhouette,Recomputed Davies-Bouldin
+K-Means,KMeans_cluster_k4,4,592,0,1.0,0.0,0.32668342167267517,0.9277048179326749
+Agglomerative,Agglomerative_cluster_k4,4,592,0,1.0,0.0,0.2885124331993134,1.0633071964548955
+DBSCAN,DBSCAN_cluster,2,495,97,0.8361486486486487,0.16385135135135134,0.2638359716770384,0.7321821126654569

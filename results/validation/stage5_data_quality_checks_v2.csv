@@ -1,0 +1,10 @@
+Check,Result
+Rows in Stage 4 results,592
+Unique product barcodes,592
+Duplicate barcodes,0
+Missing PCA values,0
+Missing original nutrition values,0
+Number of PCA features,5
+Initially collected unique products,600
+Products retained after cleaning,592
+Collection requirement (500 unique collected products),MET

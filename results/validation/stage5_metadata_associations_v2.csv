@@ -1,0 +1,3 @@
+Metadata field,Products included,Missing excluded,Cramer's V,Chi-square p-value,Expected cells below 5 (%)
+nutrition_grade,592,0,0.4804727742138978,7.516166492054262e-76,46.42857142857143
+nova_group,576,16,0.36558675824435066,1.1197128426434286e-30,25.0

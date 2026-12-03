@@ -1,0 +1,17 @@
+Cluster,Feature,Direction,Difference in overall SD units
+0,Sugars (g/100g),Lower than overall mean,-0.9299370604647287
+0,Protein (g/100g),Higher than overall mean,0.752567463836966
+0,Fiber (g/100g),Higher than overall mean,0.7103861503399513
+0,Energy (kcal/100g),Lower than overall mean,-0.5727449137145175
+1,Carbohydrates (g/100g),Higher than overall mean,1.203777441351483
+1,Fat (g/100g),Lower than overall mean,-1.018519590812002
+1,Salt (g/100g),Higher than overall mean,0.7152795585173615
+1,Saturated fat (g/100g),Lower than overall mean,-0.7052884149765978
+2,Fat (g/100g),Higher than overall mean,0.861044943170262
+2,Energy (kcal/100g),Higher than overall mean,0.7176372461106362
+2,Saturated fat (g/100g),Higher than overall mean,0.692604851698133
+2,Sugars (g/100g),Higher than overall mean,0.5333031544780125
+3,Energy (kcal/100g),Lower than overall mean,-5.560860059542911
+3,Carbohydrates (g/100g),Lower than overall mean,-4.276165397558881
+3,Protein (g/100g),Lower than overall mean,-1.95770364266906
+3,Fiber (g/100g),Lower than overall mean,-1.2775422529698548

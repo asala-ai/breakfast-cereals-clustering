@@ -1,0 +1,6 @@
+Metric,Value
+Recomputed full-data K-Means ARI vs saved K-Means labels,1.0
+Mean subsample ARI,0.8687762495778314
+Standard deviation,0.16057602488239453
+Minimum subsample ARI,0.5898146402409193
+Maximum subsample ARI,1.0
