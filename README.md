@@ -1,65 +1,72 @@
-Breakfast Cereals Clustering
 
-Discovering Hidden Nutritional Groups in Breakfast Cereal Products Using Unsupervised Learning
+# 🥣 Breakfast Cereals Clustering
 
-1. Project Overview
+## Discovering Hidden Nutritional Groups in Breakfast Cereal Products Using Unsupervised Learning
+
+---
+
+## 1. Project Overview
 
 This project aims to discover meaningful nutritional patterns and hidden groups among breakfast cereal products using unsupervised machine learning and clustering algorithms.
 
-The project started with the collection of approximately 600 breakfast cereal product records. The collected data was processed, cleaned, prepared, and analyzed to identify similarities and nutritional differences between products.
+The project started with approximately **600 breakfast cereal product records**. The collected data was cleaned, prepared, transformed, and analyzed to identify similarities and nutritional differences between products.
 
-2. Project Objectives
+## 2. Project Objectives
 
 - Collect and organize breakfast cereal product data.
 - Clean and prepare the collected dataset.
-- Explore nutritional similarities and differences.
-- Apply multiple clustering algorithms.
+- Analyze nutritional similarities and differences.
+- Apply multiple unsupervised clustering algorithms.
 - Evaluate and compare clustering performance.
-- Identify nutritional profiles and meaningful product groups.
-- Present findings through tables and visualizations.
+- Identify meaningful nutritional groups.
+- Visualize and interpret the final results.
 
-3. Dataset
+## 3. Dataset Description
 
 The project uses a breakfast cereal dataset containing nutritional and product-related information.
 
-The initial data collection included approximately 600 records.
+**Initial dataset:** Approximately 600 records.
 
-The dataset went through several preparation stages:
+The dataset preparation process includes:
 
 - Data collection.
-- Data cleaning and duplicate handling.
+- Duplicate handling.
 - Missing-value processing.
-- Data transformation and feature preparation.
-- Feature scaling and dimensionality reduction using PCA.
+- Data type correction.
+- Feature selection.
+- Data scaling.
+- Dimensionality reduction using PCA.
 
-4. Methodology
+## 4. Project Methodology
 
-The project follows these main stages:
-
-Stage 1: Data Collection
+### Stage 1: Data Collection
 Collecting breakfast cereal product information and documenting the collection process.
 
-Stage 2: Data Cleaning
-Handling missing values, duplicates, and data type inconsistencies.
+### Stage 2: Data Cleaning
+Handling missing values, duplicates, and data inconsistencies.
 
-Stage 3: Data Preparation and PCA
+### Stage 3: Data Preparation and PCA
 Preparing numerical features, scaling the data, and applying Principal Component Analysis.
 
-Stage 4: Similarity and Dissimilarity Analysis
+### Stage 4: Similarity and Dissimilarity Analysis
 Examining distances and similarities between breakfast cereal products.
 
-Stage 5: Clustering Algorithms
-Applying and comparing:
+### Stage 5: Clustering Algorithms
 
-- K-Means Clustering.
-- Agglomerative Hierarchical Clustering.
-- DBSCAN Clustering.
+Three clustering algorithms are applied and compared:
 
-Stage 6: Validation and Comparison
+1. K-Means Clustering.
+2. Agglomerative Hierarchical Clustering.
+3. DBSCAN Clustering.
+
+### Stage 6: Validation and Comparison
 Evaluating cluster quality, stability, and algorithm performance using validation measures and visualizations.
 
-5. Project Structure
+---
 
+## 5. Project Directory Structure
+
+```text
 breakfast-cereals-clustering/
 │
 ├── data/
@@ -85,8 +92,9 @@ breakfast-cereals-clustering/
 │   └── validation/
 │
 └── README.md
+```
 
-6. Results and Evaluation
+## 6. Results and Evaluation
 
 The project generates several analytical outputs, including:
 
@@ -100,7 +108,7 @@ The project generates several analytical outputs, including:
 
 These outputs help interpret the nutritional characteristics of the discovered groups.
 
-7. Documentation and Ethical Considerations
+## 7. Documentation and Ethical Considerations
 
 The repository includes supporting documentation covering:
 
@@ -111,7 +119,9 @@ The repository includes supporting documentation covering:
 - Project audit and validation documentation.
 - Final academic project report.
 
-8. Tools and Technologies
+## 8. Tools and Technologies
+
+The project uses the following tools and technologies:
 
 - Python
 - Jupyter Notebook
@@ -122,14 +132,16 @@ The repository includes supporting documentation covering:
 - Scikit-learn
 - GitHub
 
-9. Conclusion
+## 9. Conclusion
 
 This project demonstrates how unsupervised machine learning techniques can be used to explore breakfast cereal products, identify nutritional similarities, and discover meaningful product groups without relying on predefined labels.
 
-The project provides a structured analytical workflow from data collection and preparation to clustering, validation, and interpretation.
+The project provides a structured analytical workflow from data collection and preparation to clustering, validation, visualization, and interpretation.
 
 ---
 
-Project: Breakfast Cereals Clustering
-Repository: breakfast-cereals-clustering
-Visibility: Public
+**Project Name:** Breakfast Cereals Clustering
+
+**Repository:** breakfast-cereals-clustering
+
+**Repository Visibility:** Public
