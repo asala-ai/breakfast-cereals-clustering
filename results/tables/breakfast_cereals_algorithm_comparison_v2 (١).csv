@@ -1,0 +1,4 @@
+Algorithm,Selected parameters,Clusters,Silhouette,Davies-Bouldin,Coverage,Noise ratio
+K-Means,k=4,4,0.32668342167267517,0.9277048179326749,1.0,0.0
+Agglomerative,"k=4, Ward, Euclidean",4,0.2885124331993134,1.0633071964548955,1.0,0.0
+DBSCAN,"eps=1.1280, min_samples=15",2,0.2638359716770384,0.7321821126654569,0.8361486486486487,0.16385135135135134
