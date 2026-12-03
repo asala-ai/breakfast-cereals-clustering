@@ -1,0 +1,29 @@
+{
+  "source_archive": "Breakfast_Cereals_Data_Collection_v2 (4).zip",
+  "source_csv": "breakfast_cereals_test_v2.csv",
+  "initial_rows": 600,
+  "initial_unique_products": 600,
+  "products_with_all_8_original_nutrients": 587,
+  "products_with_partial_nutrients": 5,
+  "products_with_no_nutrients": 8,
+  "duplicate_barcodes_in_raw_file": 0,
+  "products_retained_after_cleaning": 592,
+  "unique_products_retained_after_cleaning": 592,
+  "products_excluded_during_cleaning": 8,
+  "missing_nutrient_cells_imputed": 5,
+  "collection_log_pages_recorded": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "collection_progress": {
+    "next_page": 7,
+    "unique_products_saved": 600,
+    "updated_at_utc": "2026-12-01T20:58:52.640100+00:00"
+  },
+  "minimum_collection_requirement": 500,
+  "collection_requirement_met": true,
+  "cleaned_dataset_requirement_met": true
+}
