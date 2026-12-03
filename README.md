@@ -64,7 +64,10 @@ Evaluating cluster quality, stability, and algorithm performance using validatio
 
 ---
 
+
 ## 5. Project Directory Structure
+
+The project is organized into the following directories:
 
 ```text
 breakfast-cereals-clustering/
@@ -76,11 +79,7 @@ breakfast-cereals-clustering/
 │
 ├── documentation/
 │
-├── figures/
-│
 ├── notebooks/
-│
-├── prepared/
 │
 ├── report/
 │
@@ -93,6 +92,9 @@ breakfast-cereals-clustering/
 │
 └── README.md
 ```
+
+Each directory contains files related to a specific stage of the project, ensuring clear organization, reproducibility, and easy access to the research outputs.
+
 
 ## 6. Results and Evaluation
 
