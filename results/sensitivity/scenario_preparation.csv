@@ -1,0 +1,6 @@
+Scenario,Products,Additional exclusions,Imputed cells,PCA components,Explained variance (%),Log features
+Baseline,592,0,5,5,90.82464403601969,"energy_kcal_100g, saturated_fat_100g, proteins_100g, fiber_100g, salt_100g"
+Category only,589,3,4,5,91.01402538794416,"energy_kcal_100g, saturated_fat_100g, proteins_100g, fiber_100g, salt_100g"
+Energy only,586,6,5,5,91.89309690557337,"saturated_fat_100g, proteins_100g, fiber_100g, salt_100g"
+Combined,583,9,4,5,93.46848964937259,"saturated_fat_100g, proteins_100g, fiber_100g, salt_100g"
+Combined (fixed log),583,9,4,5,93.05817342233092,"energy_kcal_100g, saturated_fat_100g, proteins_100g, fiber_100g, salt_100g"

@@ -1,0 +1,16 @@
+Check,Result
+Raw rows,600
+Unique raw barcodes,600
+Raw duplicate barcodes,0
+Missing raw barcodes,0
+JSONL objects,600
+Nutrient cells matching source (including missing),4800
+Possible nutrient cells compared,4800
+Baseline rows,592
+Rows excluded with all 8 nutrients missing,8
+Missing nutrient cells imputed,5
+Missing nutrient cells after imputation,0
+Rows with negative nutrient values,0
+Rows with a gram-based feature >100g,0
+Rows where sugars exceed carbohydrates,0
+Rows where saturated fat exceeds total fat,0
