@@ -1,19 +1,22 @@
 # Clustering Results and Visualizations
 
-This folder contains the final outputs of the
-breakfast cereals clustering experiments.
+This directory contains the analytical outputs of the Breakfast Cereals Clustering project.
 
-The outputs include:
+## Results Structure
 
-- Clustering assignments.
-- Algorithm comparison results.
-- Parameter search results.
-- Cluster profiles and representative examples.
-- Validation metrics.
-- PCA-based cluster visualizations.
-- Dendrogram and DBSCAN diagnostic plots.
+| Directory | Contents |
+|---|---|
+| clustering | Clustering assignments and algorithm outputs |
+| figures | Visualizations and plots |
+| similarity | Distance and similarity analysis |
+| tables | Analytical results and cluster profiles |
+| validation | Validation metrics and stability analysis |
+| sensitivity | Data quality checks and sensitivity experiments |
 
-These files support the evaluation and interpretation
-of the discovered nutritional groups.
+## Baseline and Sensitivity Results
 
-Only final project outputs are included.
+The original baseline uses 592 products with K-Means and four clusters.
+
+The supplementary sensitivity analysis investigates potential data-quality issues and evaluates K = 3 as an alternative clustering configuration.
+
+Both experiments are preserved to support transparent scientific comparison.
