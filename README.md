@@ -4,17 +4,21 @@
 
 **Course:** Knowledge Discovery II  
 **Institution:** University College of Applied Sciences (UCAS)  
-**Instructor:** Dr. Esraa Ahmed Ferwana  
+**Instructor:** Dr. Esraa Ahmed Ferwana
+
+---
 
 ## 1. Project Overview
 
-This project investigates the nutritional similarities and differences among breakfast cereal products using unsupervised machine learning and clustering techniques.
+This project investigates nutritional similarities and differences among breakfast cereal products using unsupervised machine learning and clustering techniques.
 
 The objective is to discover meaningful nutritional groups without relying on predefined class labels.
 
 ### Research Question
 
 Can breakfast cereal products be grouped into meaningful nutritional profiles based on their nutritional values?
+
+---
 
 ## 2. Project Highlights
 
@@ -28,14 +32,19 @@ Can breakfast cereal products be grouped into meaningful nutritional profiles ba
 | Retained PCA components | 5 |
 | Explained variance | 90.82% |
 | Clustering algorithms evaluated | 3 |
-| Selected algorithm | K-Means |
-| Final number of clusters | 4 |
+| Selected baseline algorithm | K-Means |
+| Baseline number of clusters | 4 |
+| Supplementary quality scenarios | 4 |
+| Products flagged for further review | 9 |
+| Alternative clustering candidate | K = 3 |
+
+---
 
 ## 3. Dataset
 
 The dataset was collected from Open Food Facts using its structured product search API.
 
-Data source: https://world.openfoodfacts.org/
+**Data source:** https://world.openfoodfacts.org/
 
 ### Nutritional Features
 
@@ -54,25 +63,22 @@ Additional product information includes barcodes, product names, brands, categor
 
 These additional fields were retained for identification, documentation, and interpretation rather than clustering.
 
+---
+
 ## 4. Project Pipeline
 
-```mermaid
-flowchart TD
-    A[Data Collection] --> B[Data Cleaning]
-    B --> C[Data Transformation and Standardization]
-    C --> D[Principal Component Analysis]
-    D --> E[Similarity and Dissimilarity Analysis]
-    E --> F[Clustering Algorithms]
-    F --> G[Validation and Comparison]
-    G --> H[Cluster Interpretation and Visualization]
-```
+### Data Collection
+
+- Collected 600 unique product records.
+- Documented the source and collection methodology.
+- Preserved the original collection snapshot for reproducibility.
 
 ### Data Cleaning
 
 - Removed eight records with no available core nutritional values.
 - Imputed five missing nutritional values using feature medians.
 - Verified barcode uniqueness.
-- Retained 592 products for analysis.
+- Retained 592 products for baseline analysis.
 
 ### Data Preparation
 
@@ -94,6 +100,18 @@ Four distance measures were investigated:
 
 Euclidean distance was selected for the clustering experiments.
 
+### Clustering and Validation
+
+Multiple clustering algorithms were evaluated using internal validation metrics, visualizations, coverage, and stability analysis.
+
+### Data Quality and Sensitivity Analysis
+
+An additional experiment investigated how potential data-quality issues affect clustering performance and the selection of the number of clusters.
+
+The original baseline was preserved for comparison.
+
+---
+
 ## 5. Clustering Algorithms
 
 Three algorithms representing different clustering families were evaluated:
@@ -104,19 +122,21 @@ Three algorithms representing different clustering families were evaluated:
 | Agglomerative Clustering | Hierarchical |
 | DBSCAN | Density-based |
 
-## 6. Results and Evaluation
+---
+
+## 6. Baseline Results and Evaluation
 
 | Algorithm | Clusters | Silhouette Score ↑ | Davies-Bouldin Index ↓ | Coverage |
 |---|---:|---:|---:|---:|
-| K-Means | 4 | **0.3267** | 0.9277 | 100% |
+| K-Means | 4 | 0.3267 | 0.9277 | 100% |
 | Agglomerative | 4 | 0.2885 | 1.0633 | 100% |
-| DBSCAN | 2 | 0.2638 | **0.7322** | 83.61% |
+| DBSCAN | 2 | 0.2638 | 0.7322 | 83.61% |
 
-### Final Model Selection
+### Baseline Model Selection
 
-K-Means with four clusters was selected because it achieved the highest Silhouette Score among the selected complete-data clustering solutions and assigned all 592 products.
+K-Means with four clusters was selected as the original baseline because it achieved the highest Silhouette Score among the selected complete-data clustering solutions and assigned all 592 products.
 
-DBSCAN achieved a lower Davies-Bouldin Index, but its validation scores excluded 97 noise observations. Therefore, coverage was also considered during model selection.
+DBSCAN achieved a lower Davies-Bouldin Index, but its validation scores excluded 97 noise observations. Therefore, coverage was also considered during model comparison.
 
 ### Stability Analysis
 
@@ -127,7 +147,62 @@ K-Means stability was evaluated using 30 subsampling experiments.
 
 These results indicate generally strong resampling agreement, although some variability remains.
 
-## 7. Cluster Interpretation
+---
+
+## 7. Data Quality and Sensitivity Analysis
+
+A supplementary investigation was conducted to evaluate the reliability of the collected nutritional data and the robustness of the original clustering solution.
+
+### Data Quality Checks
+
+| Quality Check | Result |
+|---|---:|
+| Original products | 600 |
+| Unique barcodes | 600 |
+| Duplicate barcodes | 0 |
+| Nutritional cells compared with source JSONL | 4,800 |
+| Matching nutritional cells | 4,800 |
+| Potential category-overlap issues | 3 |
+| Potential energy inconsistencies | 6 |
+| Total distinct flagged records | 9 |
+
+The flagged records represent potential inconsistencies requiring further investigation, rather than confirmed errors.
+
+### Sensitivity Experiments
+
+K-Means was evaluated under different data-quality scenarios, with candidate cluster counts ranging from K = 2 to K = 10.
+
+| Scenario | Products | Silhouette (K=3) | Silhouette (K=4) | Best K by Silhouette |
+|---|---:|---:|---:|---:|
+| Original baseline | 592 | 0.3227 | 0.3267 | 4 |
+| Category filtering | 589 | 0.3257 | 0.3000 | 3 |
+| Energy anomaly filtering | 586 | 0.3302 | 0.2984 | 3 |
+| Combined filtering | 583 | 0.3304 | 0.3046 | 3 |
+| Combined filtering with fixed log transformations | 583 | 0.3305 | 0.3054 | 3 |
+
+### Stability Comparison
+
+| Scenario | K=3 Mean ARI | K=4 Mean ARI |
+|---|---:|---:|
+| Original baseline | 0.9691 | 0.8688 |
+| Combined filtering | 0.9557 | 0.8641 |
+
+### Main Findings
+
+- K = 4 achieved a slightly higher Silhouette Score on the original baseline.
+- K = 3 demonstrated stronger resampling stability in the investigated scenarios.
+- K = 3 achieved higher Silhouette Scores across all four alternative data-quality scenarios.
+- The preferred number of clusters is sensitive to potential data-quality issues and preprocessing decisions.
+
+The original K = 4 solution remains the documented baseline, while K = 3 represents a promising alternative for further investigation.
+
+Only K-Means was repeated in this supplementary experiment. Agglomerative Clustering and DBSCAN would need to be reevaluated if a revised dataset is formally adopted.
+
+The flagged records have not been independently verified or permanently removed from the baseline dataset.
+
+---
+
+## 8. Baseline Cluster Interpretation
 
 | Cluster | Products | Nutritional Profile |
 |---|---:|---|
@@ -140,7 +215,9 @@ Cluster 3 contains very few products and requires cautious interpretation and ad
 
 The discovered clusters represent exploratory nutritional patterns, not official nutritional classifications or dietary recommendations.
 
-## 8. Repository Structure
+---
+
+## 9. Repository Structure
 
 ```text
 breakfast-cereals-clustering/
@@ -156,11 +233,14 @@ breakfast-cereals-clustering/
 │   ├── figures/
 │   ├── similarity/
 │   ├── tables/
-│   └── validation/
+│   ├── validation/
+│   └── sensitivity/
 └── README.md
 ```
 
-## 9. How to Run
+---
+
+## 10. How to Run
 
 ### Clone the Repository
 
@@ -191,17 +271,21 @@ jupyter notebook
 | 03 | Similarity and Dissimilarity |
 | 04 | Clustering Algorithms |
 | 05 | Validation and Cluster Interpretation |
-
-The analytical notebooks can be executed using the existing dataset and the required stage output files.
+| 06 | Data Quality and Sensitivity Analysis |
 
 Follow the input and output instructions inside each notebook. Some notebooks require ZIP archives generated by previous stages.
 
+Notebook 06 uses the original collection archive or its corresponding CSV and JSONL files to conduct an independent sensitivity analysis without additional API requests.
+
 Do not rerun API data collection until the outstanding access-policy and instructor approval questions have been resolved.
 
-## 10. Tools and Technologies
+---
+
+## 11. Tools and Technologies
 
 - Python
 - Jupyter Notebook
+- Google Colab
 - Pandas
 - NumPy
 - SciPy
@@ -211,45 +295,73 @@ Do not rerun API data collection until the outstanding access-policy and instruc
 - Requests
 - GitHub
 
-## 11. Ethical Considerations
+---
+
+## 12. Ethical Considerations
 
 - The dataset describes food products rather than individual consumers.
 - Open Food Facts is credited as the original data source.
 - Data collection and processing decisions are documented.
-- The API access and robots.txt interpretation issue is disclosed in the project documentation.
-- Raw source content is not intended for public redistribution.
-- Dataset reuse must follow the applicable Open Food Facts licensing and attribution conditions.
+- The supplied robots.txt disallows the API path used during collection.
+- The relationship between the documented API access and the supplied robots.txt restriction requires clarification.
+- The project does not claim confirmed compliance with the robots.txt restriction.
+- Further data collection is on hold pending clarification and instructor guidance.
+- Raw pages and unnecessary full-text content should not be publicly redistributed.
+- Dataset reuse must follow applicable Open Food Facts licensing and attribution conditions.
 
-## 12. Limitations and Future Work
+---
 
-- Potential inaccuracies in user-contributed nutritional records.
-- Possible category-label inconsistencies.
-- A very small fourth cluster.
-- Information loss during dimensionality reduction.
-- Sensitivity to clustering parameters and preprocessing methods.
+## 13. Challenges and Limitations
 
-Future improvements include stronger data-quality validation, alternative feature representations, additional clustering experiments, and further robustness analysis.
+| Challenge | Project Response |
+|---|---|
+| Missing nutritional information | Record exclusion and median imputation |
+| Different feature scales | Standardization |
+| Skewed nutritional distributions | Logarithmic transformations |
+| Information loss during dimensionality reduction | Explained variance analysis |
+| Potential category inconsistencies | Category-based sensitivity experiments |
+| Potential nutritional anomalies | Energy consistency checks |
+| Very small fourth cluster | Investigation of alternative cluster counts |
+| Clustering instability | Repeated subsampling and ARI evaluation |
+| Collection log documentation gap | Transparent disclosure of the missing page-5 entry |
+| Outstanding API access-policy issue | Suspension of further collection pending clarification |
 
-## 13. Project Team
+---
+
+## 14. Future Work
+
+- Independently verify flagged product records.
+- Confirm the appropriate data collection method with the instructor.
+- Investigate the final choice between K = 3 and K = 4.
+- Reevaluate all clustering algorithms if the analytical dataset changes.
+- Explore alternative feature representations and clustering methods.
+- Assess robustness using additional product data when permitted.
+
+---
+
+## 15. Project Team
 
 - Asala Abdulmunem Abu Gharara
 - Sara Abu Mandil
 - Aseel Khaled Abu Rabee
 
-## 14. References
+---
+
+## 16. References
 
 - Open Food Facts: https://world.openfoodfacts.org/
 - Scikit-learn Documentation: https://scikit-learn.org/
-- Gan, G., Ma, C., & Wu, J. (2007).
-  Data Clustering: Theory, Algorithms, and Applications.
+- Gan, G., Ma, C., & Wu, J. (2007). *Data Clustering: Theory, Algorithms, and Applications.*
 
-Additional references and methodological details are available in the final academic report.
+Additional references and methodological details are available in the academic report and project documentation.
 
-## 15. Data Attribution
+---
 
-Data source: Open Food Facts.
+## 17. Data Attribution
 
-Database license: Open Database License (ODbL).
+**Data source:** Open Food Facts.
+
+**Database license:** Open Database License (ODbL).  
 https://opendatacommons.org/licenses/odbl/1-0/
 
 This repository was developed for academic and educational purposes.
