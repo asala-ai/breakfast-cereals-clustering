@@ -1,6 +1,6 @@
-# 🥣 Breakfast Cereals Clustering 
+# 🥣 Breakfast Cereals Clustering   
 
-## Discovering Hidden Nutritional Groups in Breakfast Cereal Products Using Unsupervised Learning
+## Discovering Hidden Nutritional Groups in Breakfast Cereal Products Using  Unsupervised Learning
 
 **Course:** Knowledge Discovery II  
 **Institution:** University College of Applied Sciences (UCAS)  
